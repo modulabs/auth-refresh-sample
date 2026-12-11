@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "prisma generate && node --import tsx --test \"test/**/*.test.mts\"",
+    "test": "prisma generate && node --import tsx --test test/*.test.mts",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio"
