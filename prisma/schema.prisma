@@ -1,0 +1,42 @@
+// SQLite 로컬 DB — 설치만 하면 바로 돌아갑니다.
+// 다른 DB로 바꾸려면 datasource의 provider·url과 src/lib/prisma.ts의 어댑터를 함께 교체하세요.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  refreshTokens RefreshToken[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+// 리프레시 토큰 회전: 한 줄이 한 번 쓰는 토큰입니다.
+// 쓰이거나 만료되면 revokedAt을 남기고, 폐기된 토큰이 다시 쓰이면 reusedAt을 남깁니다.
+model RefreshToken {
+  id        String    @id @default(cuid())
+  token     String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  reusedAt  DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}

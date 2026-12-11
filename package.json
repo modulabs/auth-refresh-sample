@@ -1,0 +1,36 @@
+{
+  "name": "auth-refresh-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Next.js API Routes + Prisma로 만든 리프레시 토큰 인증 샘플 — 코드 리뷰 실습용",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "prisma generate && node --import tsx --test \"test/**/*.test.mts\"",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^6.3.0",
+    "@prisma/client": "^6.3.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "9.39.5",
+    "prisma": "^6.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "@next/eslint-plugin-next": "15.5.29"
+  }
+}
